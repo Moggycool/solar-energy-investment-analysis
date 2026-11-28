@@ -1,381 +1,370 @@
-☀️ Solar Energy Investment Analysis
-===================================
+# Solar Energy Investment Analysis: Benin, Sierra Leone, and Togo
+
+
+## Project Overview
+
+This project explores solar radiation and environmental measurement data
+from **Benin, Sierra Leone, and Togo** to support data-driven solar
+energy investment decisions.
+
+The analysis was undertaken as part of the **10 Academy Solar Challenge
+-- Week 0** for the business context of **MoonLight Energy Solutions**.
+It focuses on understanding each country's solar resource indicators,
+assessing data quality, exploring environmental conditions, and
+comparing the countries to identify locations that may warrant further
+investigation for solar installations.
+
+## Business Objective
+
+MoonLight Energy Solutions aims to identify high-potential regions for
+solar installation and develop an investment strategy grounded in
+reliable evidence.
+
+This analysis supports that objective by: - Profiling and assessing the
+quality of solar and environmental measurements. - Exploring the
+distribution and variability of key solar radiation indicators. -
+Comparing solar resource indicators across the three countries. -
+Identifying patterns, relationships, and limitations that should inform
+further site assessment.
+
+> **Important:** The analysis is an initial, country-level exploration.
+> Country-level results alone are not sufficient to select a specific
+> installation site or establish project feasibility. Local site
+> surveys, grid and demand analysis, land considerations, costs, and
+> regulatory assessments are also required.
+
+## Key Questions
+
+1.  How do Global Horizontal Irradiance (GHI), Direct Normal Irradiance
+    (DNI), and Diffuse Horizontal Irradiance (DHI) vary within each
+    country?
+2.  What data-quality issues, missing values, outliers, or unusual
+    observations are present?
+3.  How do solar radiation indicators compare across Benin, Sierra
+    Leone, and Togo?
+4.  What relationships exist between solar radiation and environmental
+    variables such as temperature, humidity, wind, and precipitation?
+5.  What evidence-based recommendations can be made for further solar
+    investment assessment?
+
+## Project Objectives
+
+-   Set up a reproducible Python analysis environment and a Git-based
+    workflow.
+-   Perform country-level data profiling, cleaning, and exploratory data
+    analysis (EDA).
+-   Produce visualizations and descriptive statistics that explain the
+    datasets.
+-   Compare GHI, DNI, and DHI across the three countries.
+-   Apply appropriate statistical tests to assess observed differences.
+-   Communicate findings and practical recommendations while documenting
+    analytical limitations.
+
+## Geographical Scope
+
+  Country        Analysis notebook          Git branch
+  -------------- -------------------------- --------------------
+  Benin          `benin_eda.ipynb`          `eda-benin`
+  Sierra Leone   `sierra_leone_eda.ipynb`   `eda-sierra-leone`
+  Togo           `togo_eda.ipynb`           `eda-togo`
+
+## Dataset Description
+
+The project dataset contains timestamped solar radiation and
+environmental measurements.
+
+  Variable           Description
+  ------------------ --------------------------------------------------
+  `Timestamp`        Date and time associated with a measurement
+  `GHI`              Global Horizontal Irradiance
+  `DNI`              Direct Normal Irradiance
+  `DHI`              Diffuse Horizontal Irradiance
+  `ModA`, `ModB`     Measurements from the two module/sensor channels
+  `Tamb`             Ambient temperature
+  `RH`               Relative humidity
+  `WS`               Wind speed
+  `WSgust`           Wind gust speed
+  `WSstdev`          Standard deviation of wind speed
+  `WD`               Wind direction
+  `WDstdev`          Standard deviation of wind direction
+  `BP`               Barometric pressure
+  `Cleaning`         Cleaning event indicator
+  `Precipitation`    Precipitation measurement
+  `TModA`, `TModB`   Module temperatures
+
+The primary solar resource indicators are **GHI, DNI, and DHI**. Other
+variables provide environmental context and may help explain variation
+in solar measurements.
+
+### Data handling
+
+-   Raw source data should be kept separate from cleaned and derived
+    datasets.
+-   Cleaning decisions should be documented and applied consistently.
+-   Missing values, invalid measurements, and outliers should be
+    investigated before they are removed or transformed.
+-   The `data/` directory is excluded from version control in this
+    project. Do not commit restricted, large, or otherwise unsuitable
+    raw data files. Document how an authorized user can obtain the data
+    and reproduce the cleaning process.
 
-### Exploratory Data Analysis and Cross-Country Solar Potential Assessment
+## Technology Stack
 
-📌 Project Overview
--------------------
+-   **Python** -- analysis and scripting
+-   **Jupyter Notebook** -- interactive analysis and documentation
+-   **Pandas** -- data loading, cleaning, transformation, and profiling
+-   **NumPy** -- numerical operations
+-   **Matplotlib / Seaborn** -- data visualization
+-   **SciPy / statistical tools** -- statistical testing, where
+    appropriate
+-   **Git and GitHub** -- version control and collaboration
 
-This project applies data analytics and exploratory data analysis (EDA) techniques to investigate solar radiation and environmental measurement data from **Benin, Sierra Leone, and Togo**.
+## Project Workflow
 
-The project was developed as part of the **10 Academy Artificial Intelligence Mastery Program – Solar Challenge Week 0**, addressing a business challenge presented by **MoonLight Energy Solutions**.
+### Task 1 -- Git and Environment Setup
 
-The primary goal is to assess solar energy potential across the three countries by examining solar irradiance measurements, environmental conditions, and operational indicators. Through data profiling, data cleaning, statistical analysis, and visualization, the project seeks to identify promising locations for solar energy investments and provide evidence-based recommendations for sustainable energy development.
+The project uses Git branches to organize work and make the analysis
+workflow traceable.
 
-The analysis emphasizes three key solar radiation indicators:
+Typical setup:
 
-*   **GHI (Global Horizontal Irradiance):** Total solar radiation received on a horizontal surface.
-    
-*   **DNI (Direct Normal Irradiance):** Direct solar radiation received on a surface perpendicular to the sun's rays.
-    
-*   **DHI (Diffuse Horizontal Irradiance):** Solar radiation received indirectly from atmospheric scattering.
-    
+``` bash
+# Clone the repository
+git clone https://github.com/Moggycool/solar-energy-investment-analysis.git
 
-🎯 Business Objective
----------------------
+# Move into the project directory
+cd solar-energy-investment-analysis
 
-MoonLight Energy Solutions aims to improve operational efficiency, maximize renewable energy investment opportunities, and strengthen its long-term sustainability strategy.
-
-Selecting suitable locations for solar farm development requires a systematic assessment of solar radiation patterns and environmental conditions.
-
-This project addresses the business challenge by transforming raw environmental measurements into meaningful analytical insights that support investment prioritization and strategic decision-making.
-
-### Key Business Questions
-
-1.  Which country demonstrates the most favorable solar radiation characteristics?
-    
-2.  How do GHI, DNI, and DHI distributions differ across Benin, Sierra Leone, and Togo?
-    
-3.  What temporal patterns and variations can be observed in solar irradiance measurements?
-    
-4.  How do environmental factors such as temperature, humidity, wind speed, and precipitation relate to solar radiation?
-    
-5.  What data-driven considerations should guide solar installation planning and operational strategies?
-    
-
-🎯 Project Objectives
----------------------
-
-*   Establish a structured Git and version-control workflow.
-    
-*   Profile and assess the quality of solar measurement datasets.
-    
-*   Identify and address missing values, duplicates, outliers, and data inconsistencies.
-    
-*   Perform exploratory data analysis for each country independently.
-    
-*   Investigate relationships between solar irradiance and environmental variables.
-    
-*   Integrate and compare cleaned datasets across the three countries.
-    
-*   Evaluate relative solar potential using descriptive statistics and visualizations.
-    
-*   Translate analytical findings into practical recommendations for renewable energy investment.
-    
-
-🌍 Geographical Scope
----------------------
-
-The project focuses on three West African countries:
-
-CountryAnalytical Focus🇧🇯 BeninSolar radiation characteristics and environmental conditions🇸🇱 Sierra LeoneSolar radiation characteristics and environmental conditions🇹🇬 TogoSolar radiation characteristics and environmental conditions
-
-📊 Dataset Description
-----------------------
-
-The dataset originates from solar radiation measurement data made available through [EnergyData.info](https://energydata.info/dataset/?q=Solar+Radiation+Measurement&vocab_regions=AFR).
-
-Each observation represents a timestamped environmental measurement containing solar irradiance, atmospheric conditions, wind characteristics, module temperatures, and operational indicators.
-
-### Main Variables
-
-CategoryVariablesDescriptionSolar IrradianceGHI, DNI, DHISolar radiation measurementsModule MeasurementsModA, ModBSolar radiation sensor measurementsTemperatureTamb, TModA, TModBAmbient and module temperaturesHumidityRHRelative humidityWindWS, WSgust, WSstdev, WD, WDstdevWind speed, gusts, and directionAtmospheric PressureBPBarometric pressurePrecipitationPrecipitationPrecipitation measurementsOperational IndicatorsCleaningCleaning event indicatorTimeTimestampDate and time of observations
-
-**Dataset source:** [EnergyData.info – Solar Radiation Measurement Data](https://energydata.info/dataset/?q=Solar+Radiation+Measurement&vocab_regions=AFR)
-
-🛠️ Technology Stack
---------------------
-
-The project uses Python-based data analytics tools and collaborative software development practices.
-
-Technology / ToolPurposePythonData analysis and processingPandasData manipulation and cleaningNumPyNumerical and statistical operationsMatplotlibData visualizationSeabornStatistical data visualizationJupyter NotebookInteractive analysis and documentationGitVersion controlGitHubRepository management and collaborationVS CodeDevelopment environment
-
-🔬 Project Workflow and Tasks
------------------------------
-
-The project is organized into three major tasks.
-
-### Task 1: Git and Development Environment Setup
-
-**Objective:** Establish a consistent development environment and implement version-control practices.
-
-Key activities:
-
-*   Created and configured the GitHub project repository.
-    
-*   Initialized the local development environment.
-    
-*   Connected the local project to GitHub.
-    
-*   Practiced Git operations, including branching, committing, and pushing changes.
-    
-*   Established a structured workflow for collaborative development.
-    
-
-**Key deliverable:** A properly configured GitHub repository and development environment.
-
-### Task 2: Data Profiling, Cleaning, and Exploratory Data Analysis
-
-**Objective:** Assess the quality of each country's dataset and prepare reliable data for comparative analysis.
-
-Each country's dataset was analyzed independently using a dedicated Git branch and Jupyter Notebook.
-
-**Branch naming convention:**
-
-*   eda-benin
-    
-*   eda-sierra-leone
-    
-*   eda-togo
-    
-
-**Notebook naming convention:**
-
-*   benin\_eda.ipynb
-    
-*   sierra\_leone\_eda.ipynb
-    
-*   togo\_eda.ipynb
-    
-
-**Key analytical activities:**
-
-1.  **Data Understanding**
-    
-    *   Examined dataset dimensions, columns, and data types.
-        
-    *   Reviewed timestamp information and measurement variables.
-        
-2.  **Data Quality Assessment**
-    
-    *   Identified missing values.
-        
-    *   Examined duplicate records.
-        
-    *   Investigated outliers and unusual observations.
-        
-    *   Evaluated data consistency.
-        
-3.  **Statistical Profiling**
-    
-    *   Generated descriptive statistics.
-        
-    *   Examined distributions and variability.
-        
-    *   Evaluated the characteristics of key environmental variables.
-        
-4.  **Data Cleaning**
-    
-    *   Applied appropriate data-cleaning procedures.
-        
-    *   Addressed identified quality issues.
-        
-    *   Prepared cleaned datasets for subsequent analysis.
-        
-5.  **Exploratory Data Analysis**
-    
-    *   Analyzed solar irradiance distributions.
-        
-    *   Investigated environmental variable relationships.
-        
-    *   Explored temporal patterns and trends.
-        
-    *   Developed visualizations to communicate analytical findings.
-        
-
-**Key deliverables:**
-
-*   Three country-specific Jupyter Notebooks.
-    
-*   Cleaned datasets for Benin, Sierra Leone, and Togo.
-    
-*   Data quality assessment and exploratory visualizations.
-    
-
-### Task 3: Cross-Country Comparative Analysis
-
-**Objective:** Integrate the cleaned datasets and evaluate the relative solar energy potential of Benin, Sierra Leone, and Togo.
-
-**Working branch:** compare-countries
-
-**Main notebook:** compare\_countries.ipynb
-
-**Key analytical activities:**
-
-1.  **Data Integration**
-    
-    *   Loaded the cleaned datasets from the three countries.
-        
-    *   Standardized relevant variables and data structures.
-        
-    *   Prepared the datasets for cross-country comparison.
-        
-2.  **Comparative Statistical Analysis**
-    
-    *   Compared GHI, DNI, and DHI distributions.
-        
-    *   Examined mean, median, standard deviation, and other descriptive statistics.
-        
-    *   Investigated differences in solar radiation characteristics.
-        
-3.  **Data Visualization**
-    
-    *   Developed comparative statistical visualizations.
-        
-    *   Examined irradiance distributions and variations.
-        
-    *   Presented country-level comparisons to support interpretation.
-        
-4.  **Statistical Evaluation**
-    
-    *   Applied appropriate statistical methods to investigate differences between countries.
-        
-    *   Examined the significance and practical relevance of observed patterns.
-        
-5.  **Investment-Oriented Interpretation**
-    
-    *   Evaluated the relative solar radiation characteristics of the countries.
-        
-    *   Identified promising investment opportunities based on the available measurements.
-        
-    *   Developed recommendations to support MoonLight Energy Solutions' investment strategy.
-        
-
-**Key deliverable:** An integrated comparative analysis providing an evidence-based assessment of relative solar potential.
-
-📁 Repository Structure
------------------------
-
-The repository follows a structured organization to separate raw data, analytical notebooks, and project documentation.
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   solar-energy-investment-analysis/  │  ├── .github/  │  ├── data/  │   ├── benin_clean.csv  │   ├── sierra_leone_clean.csv  │   └── togo_clean.csv  │  ├── notebooks/  │   ├── benin_eda.ipynb  │   ├── sierra_leone_eda.ipynb  │   ├── togo_eda.ipynb  │   └── compare_countries.ipynb  │  ├── .gitignore  ├── README.md  └── requirements.txt   `
-
-_Note: This is the recommended logical structure. Adjust the directory names and filenames to match the actual repository._
-
-⚙️ Installation and Setup
--------------------------
-
-Follow these instructions to reproduce the analysis locally.
-
-### 1\. Clone the Repository
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   git clone https://github.com/Moggycool/solar-energy-investment-analysis.git  cd solar-energy-investment-analysis   `
-
-### 2\. Create a Virtual Environment
-
-**Windows:**
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python -m venv venv  venv\Scripts\activate   `
-
-**Linux / macOS:**
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   python3 -m venv venv  source venv/bin/activate   `
-
-### 3\. Install Dependencies
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   pip install -r requirements.txt   `
-
-If the requirements file is not available, install the main dependencies:
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   pip install pandas numpy matplotlib seaborn jupyter scipy   `
-
-### 4\. Prepare the Dataset
-
-Download the original solar measurement datasets from the [EnergyData.info source](https://energydata.info/dataset/?q=Solar+Radiation+Measurement&vocab_regions=AFR).
-
-Place the required datasets in the appropriate project data directory and follow the paths referenced in the notebooks.
-
-### 5\. Launch Jupyter Notebook
-
-Plain textANTLR4BashCC#CSSCoffeeScriptCMakeDartDjangoDockerEJSErlangGitGoGraphQLGroovyHTMLJavaJavaScriptJSONJSXKotlinLaTeXLessLuaMakefileMarkdownMATLABMarkupObjective-CPerlPHPPowerShell.propertiesProtocol BuffersPythonRRubySass (Sass)Sass (Scss)SchemeSQLShellSwiftSVGTSXTypeScriptWebAssemblyYAMLXML`   jupyter notebook   `
-
-Open the relevant country-specific notebook or the cross-country comparison notebook to explore the analysis.
-
-📈 Key Findings and Strategic Recommendations
----------------------------------------------
-
-This section should communicate the most important results obtained from the analysis.
-
-The comparative assessment should consider:
-
-*   Relative GHI, DNI, and DHI levels.
-    
-*   Consistency and variability of solar radiation.
-    
-*   Seasonal and daily irradiance patterns.
-    
-*   Environmental conditions that may affect solar panel performance.
-    
-*   Potential operational and maintenance considerations.
-    
-
-**Investment recommendation:** Prioritize candidate locations based on measured solar resource quality, temporal consistency, environmental conditions, infrastructure feasibility, and long-term operational considerations.
-
-_The final country ranking and investment recommendations should be populated with the actual statistical findings from the completed analysis. Solar irradiance measurements alone are not sufficient to establish the commercial viability of a solar farm._
-
-💡 Expected Business Impact
----------------------------
-
-The analytical outcomes are intended to support MoonLight Energy Solutions in:
-
-*   Making evidence-based solar infrastructure investment decisions.
-    
-*   Identifying promising geographical areas for further site assessment.
-    
-*   Understanding environmental factors influencing solar energy generation.
-    
-*   Improving operational planning and potential maintenance strategies.
-    
-*   Supporting renewable energy expansion and sustainability objectives.
-    
-
-🚀 Skills Demonstrated
-----------------------
-
-This project demonstrates practical competencies in:
-
-*   Exploratory Data Analysis (EDA)
-    
-*   Data Profiling and Quality Assessment
-    
-*   Data Cleaning and Preprocessing
-    
-*   Descriptive and Comparative Statistical Analysis
-    
-*   Data Visualization and Interpretation
-    
-*   Python for Data Analytics
-    
-*   Pandas and NumPy
-    
-*   Jupyter Notebook
-    
-*   Git and GitHub Version Control
-    
-*   Business Intelligence and Analytical Reporting
-    
-*   Data-Driven Strategic Decision-Making
-    
-
-👨‍💻 Author
-------------
-
-**Mogassa B.**
-
-Data Analytics | Systems Analysis | Enterprise Solutions | Digital Transformation
-
-GitHub: [@Moggycool](https://github.com/Moggycool)
-
-📜 Acknowledgments
-------------------
-
-*   **10 Academy** – Artificial Intelligence Mastery Program and Solar Challenge Week 0.
-    
-*   **MoonLight Energy Solutions** – Business challenge and strategic investment scenario.
-    
-*   **EnergyData.info** – Source of solar radiation and environmental measurement data.
-    
-
-⭐ **If you find this project useful, feel free to explore the notebooks, review the analysis, and share your feedback.**
-
-_Turning environmental data into actionable insights for sustainable energy investment._
+# Create and activate a virtual environment (Windows)
+python -m venv venv
+venv\Scripts\activate
+
+# Install project dependencies
+pip install -r requirements.txt
+```
+
+If a `requirements.txt` file has not yet been created, install the
+required packages:
+
+``` bash
+pip install pandas numpy matplotlib seaborn jupyter scipy
+```
+
+Launch Jupyter Notebook:
+
+``` bash
+jupyter notebook
+```
+
+### Task 2 -- Country-Level Data Profiling, Cleaning, and EDA
+
+Each country is analyzed independently in its own Git branch and Jupyter
+notebook.
+
+  -------------------------------------------------------------------------------------------------
+  Country           Branch               Notebook                   Cleaned output
+  ----------------- -------------------- -------------------------- -------------------------------
+  Benin             `eda-benin`          `benin_eda.ipynb`          `data/benin_clean.csv`
+
+  Sierra Leone      `eda-sierra-leone`   `sierra_leone_eda.ipynb`   `data/sierra_leone_clean.csv`
+
+  Togo              `eda-togo`           `togo_eda.ipynb`           `data/togo_clean.csv`
+  -------------------------------------------------------------------------------------------------
+
+The country-level workflow includes:
+
+1.  Load the source dataset and inspect its dimensions and structure.
+2.  Review column names, data types, and timestamp formatting.
+3.  Calculate descriptive statistics and assess missing values.
+4.  Identify invalid readings, duplicates, and potential outliers.
+5.  Apply and document suitable data-cleaning procedures.
+6.  Explore distributions and relationships among solar and
+    environmental variables.
+7.  Visualize key patterns using appropriate plots.
+8.  Save cleaned data for downstream analysis, subject to the
+    repository's data-handling rules.
+
+Suggested Git workflow for each country:
+
+``` bash
+git checkout -b eda-benin
+# Work on the Benin notebook and related code
+git add .
+git commit -m "Complete Benin data profiling and EDA"
+git push -u origin eda-benin
+```
+
+Repeat with the corresponding branch names for Sierra Leone and Togo.
+
+### Task 3 -- Cross-Country Comparison
+
+The cross-country comparison is organized in the `compare-countries`
+branch and the `compare_countries.ipynb` notebook.
+
+The comparison focuses on:
+
+-   GHI, DNI, and DHI distributions and descriptive statistics.
+-   Differences in central tendency and variability.
+-   Visual comparisons using suitable plots.
+-   Relationships among solar radiation indicators.
+-   Appropriate statistical tests to assess whether observed differences
+    are statistically meaningful.
+
+The interpretation should consider sample sizes, data quality,
+measurement conditions, assumptions of statistical tests, and practical
+significance---not only p-values.
+
+Suggested Git workflow:
+
+``` bash
+git checkout -b compare-countries
+# Work on compare_countries.ipynb
+git add .
+git commit -m "Add cross-country solar resource comparison"
+git push -u origin compare-countries
+```
+
+## Repository Structure
+
+The following is a suggested structure. Adjust it to match the files and
+folders actually present in the repository.
+
+``` text
+solar-energy-investment-analysis/
+│
+├── data/
+│   ├── .gitkeep
+│   └── README.md
+│
+├── notebooks/
+│   ├── benin_eda.ipynb
+│   ├── sierra_leone_eda.ipynb
+│   ├── togo_eda.ipynb
+│   └── compare_countries.ipynb
+│
+├── reports/
+│   └── figures/
+│
+├── scripts/
+│
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+If the notebooks are stored in the repository root rather than in
+`notebooks/`, update this structure to reflect the actual layout.
+
+## Reproducing the Analysis
+
+1.  Clone the repository.
+2.  Create and activate a Python virtual environment.
+3.  Install the dependencies.
+4.  Obtain the original datasets from the authorized project source.
+5.  Place the source files in the expected local data location,
+    following any instructions in `data/README.md`.
+6.  Run the country-level notebooks.
+7.  Run the cross-country comparison notebook after the cleaned datasets
+    have been generated.
+
+Example:
+
+``` bash
+git clone https://github.com/Moggycool/solar-energy-investment-analysis.git
+cd solar-energy-investment-analysis
+
+python -m venv venv
+venv\Scripts\activate
+
+pip install -r requirements.txt
+jupyter notebook
+```
+
+The exact input filenames and paths should be documented in the
+notebooks or in `data/README.md`. Because the data directory is excluded
+from Git, a fresh clone may not contain the datasets or cleaned CSV
+outputs.
+
+## Findings and Business Recommendations
+
+> **Complete this section with results from the executed notebooks
+> before presenting the repository as a finished analytical portfolio.
+> Do not insert assumed rankings or numerical results.**
+
+Summarize the actual analysis under the following headings:
+
+### Data Quality
+
+-   Describe missing values, duplicates, invalid observations, and
+    outliers found in each country.
+-   Explain the cleaning decisions and any remaining data limitations.
+
+### Solar Resource Comparison
+
+-   Present the observed GHI, DNI, and DHI summary statistics for each
+    country.
+-   Identify meaningful differences in distributions and variability.
+-   Include the most informative comparison charts from
+    `compare_countries.ipynb`.
+
+### Environmental Relationships
+
+-   Summarize relevant relationships between solar indicators and
+    environmental variables.
+-   Distinguish correlation from causation.
+
+### Recommendations
+
+Use the evidence to identify which country or locations merit more
+detailed feasibility assessment. Explain the reasoning and acknowledge
+uncertainties. Recommendations should consider that a national average
+can hide substantial local variation.
+
+## Expected Business Value
+
+The project provides an initial evidence base that can help MoonLight
+Energy Solutions:
+
+-   Compare solar resource characteristics across potential markets.
+-   Understand the quality and limitations of available measurements.
+-   Identify promising areas for more detailed investigation.
+-   Prioritize follow-up data collection and site-level feasibility
+    studies.
+-   Communicate analytical findings to technical and business
+    stakeholders.
+
+## Skills Demonstrated
+
+-   Data cleaning and preprocessing
+-   Exploratory data analysis
+-   Descriptive and inferential statistics
+-   Data visualization and interpretation
+-   Python, Pandas, and NumPy
+-   Jupyter Notebook
+-   Git branching and version control
+-   Translating analytical findings into business recommendations
+
+## Author
+
+**Moggycool**
+
+GitHub: [github.com/Moggycool](https://github.com/Moggycool)
+
+Project repository:
+[solar-energy-investment-analysis](https://github.com/Moggycool/solar-energy-investment-analysis)
+
+## Acknowledgments
+
+-   **10 Academy** -- Solar Challenge learning context and project
+    activities.
+-   **MoonLight Energy Solutions** -- business case used to frame the
+    analysis.
+-   The providers of the solar radiation and environmental measurement
+    datasets.
+
+------------------------------------------------------------------------
+
+*This README documents the project scope and intended workflow. Update
+the repository structure, dependency list, data instructions, charts,
+findings, and recommendations to match the final contents and verified
+outputs of the repository.*
